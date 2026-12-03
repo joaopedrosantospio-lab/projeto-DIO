@@ -1,0 +1,132 @@
+MATERIAL TÉCNICO E DIDÁTICO
+Guia Completo de Automação: Python, RPA e
+Engenharia Mecatrônica
+Fundamentos práticos de manipulação de dados, robótica de processos administrativos e integração
+física entre sensores, controladores e atuadores.
+A automação moderna atua em duas frentes complementares: a automação digital (software),
+voltada para eliminar tarefas repetitivas em computadores, planilhas e sistemas corporativos, e a
+automação física (engenharia e mecatrônica), responsável por controlar máquinas e processos
+industriais com precisão e autonomia.
+1. Python na Automação: Bibliotecas e
+os pandas
+O ecossistema Python é amplamente adotado em fluxos de automação pela clareza sintática e pela
+capacidade de conectar o sistema operacional diretamente ao processamento analítico de dados.
+1.1. Módulo os : Interação com o Sistema Operacional
+O módulo nativo os permite que scripts naveguem e modifiquem a estrutura de diretórios e arquivos
+sem intervenção humana. Ele garante compatibilidade entre diferentes sistemas operacionais
+(Windows, Linux e macOS) ao montar caminhos de arquivos.
+Criação de diretórios: os.makedirs('Documentos_Automação', exist_ok=True) cria pastas
+de destino de forma segura, evitando falhas caso a pasta já exista.
+Listagem e varredura: os.listdir() e os.walk() identificam novos arquivos depositados em
+pastas de entrada para processamento em lote.
+Gerenciamento de caminhos: os.path.join() e os.path.exists() constroem rotas de
+arquivos e verificam a disponibilidade de documentos antes da leitura.
+Renomeação e organização: os.rename() permite arquivar relatórios processados incluindo
+carimbos de data e hora.
+1.2. Biblioteca pandas : Manipulação e Análise de Dados
+A biblioteca pandas estrutura informações tabulares em objetos chamados DataFrames,
+substituindo operações manuais lentas em planilhas por rotinas auditáveis e instantâneas.
+Leitura e exportação multi-formato: Carrega e salva dados em .csv , .xlsx (Excel), JSON e
+bancos de dados SQL com poucas linhas de código.
+Limpeza e higienização: Remove linhas duplicadas ( drop_duplicates() ), trata valores
+ausentes (fillna() ) e padroniza formatos numéricos ou monetários.
+Filtros, cruzamentos e agregações: Realiza buscas condicionais, mescla tabelas distintas
+( merge() ) e gera resumos estatísticos ( groupby() ) para tomada de decisão.
+Guia Completo de Automação: Python, RPA e Engenharia Mecatrônica Page 1 of 4
+1.3. Exemplo Prático Integrado ( os + pandas )
+O script abaixo cria automaticamente a pasta de trabalho, estrutura uma tabela de preços coletados
+e exporta um relatório datado pronto para análise gerencial:
+import os
+from datetime import datetime
+import pandas as pd
+# 1. Cria a pasta 'Documentos_Automação' de forma segura
+pasta_destino = "Documentos_Automação"
+os.makedirs(pasta_destino, exist_ok=True)
+print("Pasta verificada/criada com sucesso!")
+# 2. Define o nome do arquivo com a data atual
+data_hoje = datetime.now().strftime("%Y-%m-%d")
+caminho_arquivo = os.path.join(pasta_destino,
+f"relatorio_precos_{data_hoje}.xlsx")
+# 3. Estrutura os dados com pandas e exporta para Excel
+registros = [
+{"Data": data_hoje, "Produto": "Sensor Ultrassônico HC-SR04", "Preco_BRL":
+18.50},
+{"Data": data_hoje, "Produto": "Display OLED 0.96 I2C", "Preco_BRL": 29.90},
+{"Data": data_hoje, "Produto": "Placa Microcontroladora Uno", "Preco_BRL":
+65.00}
+]
+df = pd.DataFrame(registros)
+df["Preco_Com_Desconto"] = (df["Preco_BRL"] * 0.90).round(2)
+df.to_excel(caminho_arquivo, index=False)
+print(f"Relatório consolidado salvo em: {caminho_arquivo}")
+2. RPA (Robotic Process Automation)
+O RPA consiste no uso de robôs de software ("bots") que emulam ações humanas na interface
+gráfica do computador — como clicar em botões, preencher formulários, copiar textos e alternar
+entre janelas — seguindo regras de negócio bem definidas.
+2.1. Exemplo Clássico: Automação de Relatório no Bloco de Notas
+Para compreender o fluxo sequencial de um robô RPA, considere uma rotina administrativa simples
+configurada por gravação de tela ou blocos visuais (como no UiPath ou Power Automate):
+Guia Completo de Automação: Python, RPA e Engenharia Mecatrônica Page 2 of 4
+1. Acionamento de aplicativo: O robô executa o comando para abrir o Bloco de Notas
+( notepad.exe) e aguarda a janela ficar ativa.
+2. Inserção de conteúdo: Digita automaticamente o cabeçalho e o texto padrão do relatório diário
+utilizando simulação de teclado.
+3. Armazenamento padronizado: Aciona o atalho de salvar ( Ctrl+S ), navega até a pasta de
+destino e nomeia o arquivo incorporando a data atual (ex.: Relatorio_Diario_2026-12-03.txt ).
+2.2. Projeto RPA Definido: Monitoramento de Preços em E-commerce
+Em cenários comerciais, o RPA elimina a necessidade de analistas consultarem manualmente sites
+concorrentes todos os dias.
+Elemento do Projeto Especificação Técnica e Operacional
+Objetivo Principal Acessar automaticamente a página de um produto específico em um site de e-
+commerce, capturar o valor atualizado e registrar o dado em uma planilha Excel.
+Ferramenta Escolhida Microsoft Power Automate (Desktop), pela integração nativa com o
+ecossistema Office/Excel e facilidade de captura de elementos web.
+Etapa 1 — Navegação Abrir o navegador em modo controlado, acessar a URL fixa do produto e
+aguardar o carregamento completo da página.
+Etapa 2 — Extração Utilizar o seletor de interface (UI Element / CSS Selector) para extrair o texto
+(Scraping) referente ao preço e ao nome do item.
+Etapa 3 — Persistência Abrir a planilha Excel de histórico, localizar a primeira linha vazia e gravar a data
+da coleta, o nome do produto e o preço extraído.
+2.3. Boas Práticas em Projetos RPA
+Tratamento de exceções: Configurar tentativas automáticas (retry) caso o site demore a
+carregar ou altere temporariamente sua estrutura visual.
+Hibridização com Python: Utilizar o Power Automate para interagir com o navegador e acionar
+um script Python ( pandas + os ) ao final do fluxo para limpar strings monetárias e gerar gráficos
+históricos.
+Logs de auditoria: Registrar cada execução em arquivo de texto ou planilha para rastrear falhas
+de rede ou mudanças de layout no portal alvo.
+3. Detalhe Modo Professor: Engenharia de Automação e Mecatrônica
+Ao transpor o conceito de automação do ambiente puramente digital para o mundo físico, a
+engenharia distingue sistemas rígidos de sistemas inteligentes em malha fechada.
+Guia Completo de Automação: Python, RPA e Engenharia Mecatrônica Page 3 of 4
+Abordagem Modo Fácil (Automação Rígida) Modo Detalhado (Mecatrônica)
+Definição Central Entregar uma lista fixa de tarefas Integrar sinergicamente mecânica,
+repetitivas para uma máquina executar eletrônica e computação para criar
+em sequência cega. sistemas que percebem e se
+autoajustam.
+Arquitetura de Malha aberta: executa o comando sem Malha fechada (realimentação): mede
+Controle verificar se o resultado físico foi atingido. continuamente a saída e corrige desvios
+em tempo real.
+Componentes-Chave Temporizadores simples, chaves Sensores (percepção), controladores
+mecânicas de fim de curso e motores de (decisão matemática) e atuadores
+acionamento direto. (movimento preciso).
+Exemplo Prático Parafusadeira pneumática programada Parafusadeira servo-controlada que
+para girar por 2 segundos sempre na mede torque e ângulo em tempo real,
+mesma posição. ajustando a rotação conforme a
+resistência da rosca.
+3.1. Os Três Pilares de um Sistema Mecatrônico
+Sensores (Percepção): Convertem grandezas físicas (distância, temperatura, força,
+luminosidade) em sinais elétricos legíveis. Exemplos: sensores ultrassônicos, células de carga e
+encoders ópticos.
+Controladores (Decisão Matemática): Microcontroladores (como Arduino e ESP32) ou CLPs
+industriais que leem os sensores, aplicam algoritmos lógicos ou de controle (como PID) e
+calculam a resposta necessária.
+Atuadores (Movimento Preciso): Transformam comandos elétricos de baixa potência em ação
+física controlada. Exemplos: servomotores, motores de passo, válvulas proporcionais e cilindros
+pneumáticos.
+Síntese Didática: Conectando os Conceitos
+Seja em um robô Power Automate lendo preços na web, em um script Python organizando
+planilhas com pandas e os , ou em um microcontrolador lendo um sensor para acionar um
+atuador, a lógica fundamental da automação permanece idêntica: coletar dados de entrada,
+processar regras de decisão e executar uma ação padronizada de saída.
+Guia Completo de Automação: Python, RPA e Engenharia Mecatrônica Page 4 of 4
